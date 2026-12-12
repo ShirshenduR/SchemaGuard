@@ -1,0 +1,15 @@
+services:
+  schemaguard:
+    build:
+      context: .
+      dockerfile: src/SchemaGuard.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      Analysis__AllowedRoot: /workspace
+      Analysis__Organizations__0__OrganizationId: Demo Organization
+      Analysis__Organizations__0__Root: /workspace
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/workspace:ro

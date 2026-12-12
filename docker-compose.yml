@@ -16,9 +16,8 @@ services:
       retries: 5
 
   api:
-    build:
-      context: .
-      dockerfile: src/SchemaGuard.Api/Dockerfile
+    image: ghcr.io/shirshendur/schemaguard:${SCHEMAGUARD_VERSION:?Set SCHEMAGUARD_VERSION to a published release tag}
+    pull_policy: always
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080

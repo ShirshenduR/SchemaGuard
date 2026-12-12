@@ -43,6 +43,33 @@ curl -X POST http://localhost:5000/api/analysis \
 
 Set `ConnectionStrings__SchemaGuard` to use PostgreSQL persistence. If it is unset, the API uses an in-memory repository.
 
+## Quick local demo
+
+With Docker Desktop (or another Docker Engine) running, start the demo from the repository root:
+
+```bash
+docker compose -f docker-compose.demo.yml up --build
+```
+
+Open <http://localhost:8080> and sign in with `admin` / `admin-demo`. The demo stores analysis history in memory and mounts this checkout read-only. It is for local evaluation only: it uses demo credentials, has no persistent database, and must not be exposed to the internet.
+
+Stop it with `Ctrl+C`, then run:
+
+```bash
+docker compose -f docker-compose.demo.yml down
+```
+
+## Releases
+
+Pushing a version tag such as `v1.0.0` runs the tests, publishes `ghcr.io/shirshendur/schemaguard:v1.0.0` for `linux/amd64` and `linux/arm64`, and creates a GitHub Release. To publish a release, first push the tag to GitHub:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The production [`docker-compose.yml`](./docker-compose.yml) uses the published image. Set `SCHEMAGUARD_VERSION` to a release tag and configure the required production secrets and OIDC/database/workspace settings before starting it. The GHCR package may need to be made public in the repository's package settings, or deployment hosts must authenticate to GHCR.
+
 ## Product Landing Page and Dashboard
 
 The public product landing page is available at `/`. The signed-in Bootstrap dashboard is available at `/Dashboard` after signing in.

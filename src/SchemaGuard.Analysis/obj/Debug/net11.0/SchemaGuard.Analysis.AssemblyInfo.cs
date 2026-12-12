@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SchemaGuard.Analysis")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dacee922d96746d5912742ca42fea846f3472e34")]
 [assembly: System.Reflection.AssemblyProductAttribute("SchemaGuard.Analysis")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SchemaGuard.Analysis")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

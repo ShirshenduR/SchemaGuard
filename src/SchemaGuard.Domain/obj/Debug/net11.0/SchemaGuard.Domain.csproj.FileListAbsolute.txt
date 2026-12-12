@@ -10,3 +10,16 @@
 /Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGuard.Domain.pdb
 /Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/ref/SchemaGuard.Domain.dll
 /Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGu.23816ABA.Up2Date
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/bin/Debug/net11.0/SchemaGuard.Domain.deps.json
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/bin/Debug/net11.0/SchemaGuard.Domain.dll
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/bin/Debug/net11.0/SchemaGuard.Domain.pdb
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGuard.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGuard.Domain.AssemblyInfoInputs.cache
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGuard.Domain.AssemblyInfo.cs
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGuard.Domain.csproj.CoreCompileInputs.cache
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGuard.Domain.sourcelink.json
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGuard.Domain.dll
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/refint/SchemaGuard.Domain.dll
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGuard.Domain.pdb
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/ref/SchemaGuard.Domain.dll
+/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Domain/obj/Debug/net11.0/SchemaGu.23816ABA.Up2Date
