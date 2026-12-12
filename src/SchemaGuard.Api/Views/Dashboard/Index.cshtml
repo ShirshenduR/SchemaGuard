@@ -1,0 +1,343 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Overview";
+    var canAnalyze = User.IsInRole("Admin") || User.IsInRole("Analyst");
+}
+
+<section class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <div class="eyebrow mb-2">WORKSPACE OVERVIEW</div>
+        <h1 class="display-6 fw-semibold mb-2">Good work starts with a safer schema.</h1>
+        <p class="text-secondary mb-0">Review migration risk and trace changes to the code that depends on them.</p>
+    </div>
+    <div class="small text-secondary">
+        <span class="status-dot"></span>
+        Analysis workspace ready
+    </div>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="alert alert-danger border-0 shadow-sm d-flex gap-3" role="alert">
+        <span class="fs-5" aria-hidden="true">!</span>
+        <div><strong>We couldn't complete the analysis.</strong><br />@Model.Error</div>
+    </div>
+}
+
+@if (canAnalyze)
+{
+    <section class="card product-card border-0 mb-4" aria-labelledby="analysis-heading">
+        <div class="card-body p-4 p-xl-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                    <div class="eyebrow mb-2">NEW ANALYSIS</div>
+                    <h2 id="analysis-heading" class="h3 fw-semibold mb-2">Let's review your migration</h2>
+                    <p class="text-secondary mb-0">Three quick steps. No database connection or credentials needed.</p>
+                </div>
+                <span class="soft-badge"><span aria-hidden="true">✦</span> Guided setup</span>
+            </div>
+
+            <div class="wizard-progress mb-4" aria-label="Analysis setup progress">
+                <div class="wizard-step-indicator active" data-step-indicator="1">
+                    <span class="step-number">1</span>
+                    <span><strong>Migration files</strong><small>What changed?</small></span>
+                </div>
+                <div class="progress-track"><span></span></div>
+                <div class="wizard-step-indicator" data-step-indicator="2">
+                    <span class="step-number">2</span>
+                    <span><strong>Application source</strong><small>What uses it?</small></span>
+                </div>
+                <div class="progress-track"><span></span></div>
+                <div class="wizard-step-indicator" data-step-indicator="3">
+                    <span class="step-number">3</span>
+                    <span><strong>Review & run</strong><small>Your preferences</small></span>
+                </div>
+            </div>
+
+            <form id="analysis-wizard" method="post" action="@Url.Action("Analyze", "Dashboard")" novalidate>
+                @Html.AntiForgeryToken()
+                <div class="wizard-panel" data-step-panel="1">
+                    <div class="step-intro">
+                        <span class="step-kicker">STEP 1 OF 3</span>
+                        <h3 class="h4 mt-2 mb-2">Where are your EF Core migrations?</h3>
+                        <p class="text-secondary mb-4">Choose the folder containing migration <code>.cs</code> files. SchemaGuard reads the source; it never executes migration code.</p>
+                    </div>
+                    <label class="form-label fw-semibold" for="MigrationDirectory">Migration folder path</label>
+                    <div class="input-group input-group-lg path-input-group">
+                        <span class="input-group-text" aria-hidden="true"><i class="bi bi-folder2-open"></i></span>
+                        <input class="form-control" id="MigrationDirectory" name="MigrationDirectory"
+                               value="@Model.Form.MigrationDirectory"
+                               placeholder="Example: ./Migrations" autocomplete="off" required />
+                        <div class="invalid-feedback">Enter the folder containing your migration files.</div>
+                    </div>
+                    <div class="form-text mt-2">Use a path relative to the project root (recommended) or an absolute path accessible to this server.</div>
+                    <div class="path-suggestion mt-3">
+                        <span class="text-secondary">Try the included demo:</span>
+                        <button class="btn btn-link btn-sm p-0 ms-1" type="button" data-fill-path="MigrationDirectory" data-path="./Migrations">./Migrations</button>
+                    </div>
+                </div>
+
+                <div class="wizard-panel d-none" data-step-panel="2">
+                    <div class="step-intro">
+                        <span class="step-kicker">STEP 2 OF 3</span>
+                        <h3 class="h4 mt-2 mb-2">Where is the application code?</h3>
+                        <p class="text-secondary mb-4">We’ll inspect C# source for references related to the migration. Build output and package folders are skipped.</p>
+                    </div>
+                    <label class="form-label fw-semibold" for="SourceDirectory">Application source folder</label>
+                    <div class="input-group input-group-lg path-input-group">
+                        <span class="input-group-text" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
+                        <input class="form-control" id="SourceDirectory" name="SourceDirectory"
+                               value="@Model.Form.SourceDirectory"
+                               placeholder="Example: ./src/MyApplication" autocomplete="off" required />
+                        <div class="invalid-feedback">Enter the folder containing your application source.</div>
+                    </div>
+                    <div class="form-text mt-2">Choose the folder containing your application’s C# files, not its <code>bin</code> or <code>obj</code> folders.</div>
+                    <div class="path-suggestion mt-3">
+                        <span class="text-secondary">Try the included demo:</span>
+                        <button class="btn btn-link btn-sm p-0 ms-1" type="button" data-fill-path="SourceDirectory" data-path="./samples/SampleStoreApi">./samples/SampleStoreApi</button>
+                    </div>
+                </div>
+
+                <div class="wizard-panel d-none" data-step-panel="3">
+                    <div class="step-intro">
+                        <span class="step-kicker">STEP 3 OF 3</span>
+                        <h3 class="h4 mt-2 mb-2">Set your review threshold</h3>
+                        <p class="text-secondary mb-4">Choose the score at which this run should be flagged for review. It does not change the risk score or predict failure probability.</p>
+                    </div>
+                    <div class="row g-4 align-items-start">
+                        <div class="col-lg-5">
+                            <label class="form-label fw-semibold" for="RiskThreshold">Flag runs at this score</label>
+                            <div class="input-group input-group-lg">
+                                <input class="form-control" id="RiskThreshold" name="RiskThreshold" type="number"
+                                       min="0" max="100" value="@Model.Form.RiskThreshold" required />
+                                <span class="input-group-text">/ 100</span>
+                                <div class="invalid-feedback">Choose a score from 0 to 100.</div>
+                            </div>
+                            <div class="form-text">Choose a value from 0 to 100. Your CI can use the same threshold.</div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="review-summary">
+                                <div class="review-summary-heading">Ready to analyze</div>
+                                <div class="review-row"><span>Migration folder</span><code data-review="MigrationDirectory"></code></div>
+                                <div class="review-row"><span>Application source</span><code data-review="SourceDirectory"></code></div>
+                                <div class="review-row"><span>Risk threshold</span><strong><span data-review="RiskThreshold"></span> / 100</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="privacy-note mt-4">
+                        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                        <span><strong>Local source stays local.</strong> SchemaGuard analyzes files on the server running this application and does not upload source code to a third party.</span>
+                    </div>
+                </div>
+
+                <div class="wizard-footer mt-4 pt-4 border-top">
+                    <div class="small text-secondary" id="step-caption" aria-live="polite">Step 1 of 3</div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-light border" id="wizard-back" type="button" disabled>Back</button>
+                        <button class="btn btn-primary px-4" id="wizard-next" type="button">Continue <span aria-hidden="true">→</span></button>
+                        <button class="btn btn-primary px-4 d-none" id="wizard-submit" type="submit">
+                            <span class="submit-label">Run analysis</span>
+                            <span class="spinner-border spinner-border-sm ms-2 d-none" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+}
+else
+{
+    <div class="alert alert-info border-0 shadow-sm mb-4">
+        Your <strong>Viewer</strong> role can review analysis results. Ask an organization Admin to grant Analyst access to run a new analysis.
+    </div>
+}
+
+@if (Model.LatestResult is not null)
+{
+    var levelClass = Model.LatestResult.OverallLevel.ToString().ToLowerInvariant();
+    <section class="mb-4" aria-labelledby="latest-result-heading">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+            <div>
+                <div class="eyebrow mb-2">ANALYSIS COMPLETE</div>
+                <h2 id="latest-result-heading" class="h3 mb-0">Your migration review</h2>
+            </div>
+            <span class="text-secondary small">Risk score is deterministic—not a probability of failure.</span>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-sm-4">
+                <div class="metric-card h-100">
+                    <div class="metric-label">Overall risk</div>
+                    <div class="metric-value"><span class="risk-indicator risk-indicator-@levelClass"></span>@Model.LatestResult.OverallLevel</div>
+                    <div class="metric-note">Based on detected migration changes</div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="metric-card h-100">
+                    <div class="metric-label">Risk score</div>
+                    <div class="metric-value">@Model.LatestResult.OverallScore<span class="metric-denominator">/100</span></div>
+                    <progress class="risk-progress mt-2" aria-label="Risk score" max="100" value="@Model.LatestResult.OverallScore"></progress>
+                    <div class="metric-note mt-2">
+                        @if (Model.LatestResult.ThresholdExceeded)
+                        {
+                            <span class="text-danger fw-semibold">Threshold reached</span>
+                        }
+                        else
+                        {
+                            <span class="text-success fw-semibold">Below threshold</span>
+                        }
+                        · Gate @Model.LatestResult.RiskThreshold
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="metric-card h-100">
+                    <div class="metric-label">Review items</div>
+                    <div class="metric-value">@Model.LatestResult.Findings.Count</div>
+                    <div class="metric-note">Actionable migration findings</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-7">
+            <div class="card product-card h-100 border-0">
+                <div class="card-header bg-white border-0 p-4">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                        <div>
+                            <h2 class="h5 mb-1">What needs your attention</h2>
+                            <div class="text-secondary small">Findings include context and suggested next steps.</div>
+                        </div>
+                        <span class="count-pill">@Model.LatestResult.Findings.Count</span>
+                    </div>
+                </div>
+                <div class="list-group list-group-flush">
+                    @if (Model.LatestResult.Findings.Count == 0)
+                    {
+                        <div class="empty-state">
+                            <div class="empty-icon">✓</div>
+                            <div class="fw-semibold">No risks found in this run</div>
+                            <div class="small text-secondary mt-1">The analyzer did not detect any supported high-impact changes.</div>
+                        </div>
+                    }
+                    @foreach (var finding in Model.LatestResult.Findings)
+                    {
+                        <article class="finding-item list-group-item px-4 py-3">
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                <div>
+                                    <div class="finding-rule">@finding.RuleId</div>
+                                    <h3 class="h6 fw-semibold mb-1">@finding.Title</h3>
+                                    <p class="small text-secondary mb-2">@finding.Message</p>
+                                </div>
+                                <span class="risk-tag risk-tag-@finding.Level.ToString().ToLowerInvariant()">@finding.Level</span>
+                            </div>
+                            <div class="recommendation"><strong>Suggested action</strong><br />@finding.Recommendation</div>
+                            @if (!string.IsNullOrWhiteSpace(finding.SourceFile))
+                            {
+                                <div class="small font-monospace text-secondary mt-3"><i class="bi bi-geo-alt" aria-hidden="true"></i> @finding.SourceFile:@finding.SourceLine:@finding.SourceColumn</div>
+                            }
+                        </article>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card product-card h-100 border-0">
+                <div class="card-header bg-white border-0 p-4">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                        <div>
+                            <h2 class="h5 mb-1">Code touched by these changes</h2>
+                            <div class="text-secondary small">Potential references to changed objects.</div>
+                        </div>
+                        <span class="count-pill">@Model.LatestResult.Dependencies.Count</span>
+                    </div>
+                </div>
+                <div class="list-group list-group-flush">
+                    @if (Model.LatestResult.Dependencies.Count == 0)
+                    {
+                        <div class="empty-state">
+                            <div class="fw-semibold">No matching references found</div>
+                            <div class="small text-secondary mt-1">Try selecting a broader application source folder.</div>
+                        </div>
+                    }
+                    @foreach (var dependency in Model.LatestResult.Dependencies.Take(30))
+                    {
+                        <div class="dependency-item list-group-item px-4 py-3">
+                            <div class="d-flex justify-content-between gap-2">
+                                <span class="fw-semibold">@dependency.Symbol</span>
+                                <span class="dependency-type">@dependency.Kind</span>
+                            </div>
+                            <div class="small font-monospace text-secondary mt-2 text-break">@dependency.File</div>
+                            <div class="small text-secondary">Line @dependency.Line · column @dependency.Column</div>
+                        </div>
+                    }
+                </div>
+                @if (Model.LatestResult.Dependencies.Count > 30)
+                {
+                    <div class="card-footer bg-white border-0 px-4 text-secondary small">
+                        Showing 30 of @Model.LatestResult.Dependencies.Count references.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (Model.LatestResult.UnsupportedOperations.Count > 0)
+    {
+        <div class="alert alert-warning border-0 shadow-sm">
+            <h2 class="h6">Items needing manual review</h2>
+            <ul class="mb-0">
+            @foreach (var item in Model.LatestResult.UnsupportedOperations)
+            {
+                <li>@item</li>
+            }
+            </ul>
+        </div>
+    }
+}
+
+<section class="card product-card border-0">
+    <div class="card-header bg-white border-0 p-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <div class="eyebrow mb-1">HISTORY</div>
+            <h2 class="h5 mb-0">Recent analysis runs</h2>
+        </div>
+        <span class="small text-secondary">Latest @Model.History.Count runs</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr><th class="ps-4">Analysis</th><th>Risk level</th><th>Score</th><th>Run date</th><th class="text-end pe-4">Details</th></tr>
+            </thead>
+            <tbody>
+            @if (Model.History.Count == 0)
+            {
+                <tr><td colspan="5" class="text-center p-5">
+                    <div class="empty-icon mx-auto mb-2">↗</div>
+                    <div class="fw-semibold">Your analysis history will show up here</div>
+                    <div class="small text-secondary mt-1">Run your first analysis using the guided steps above.</div>
+                </td></tr>
+            }
+            @foreach (var run in Model.History)
+            {
+                <tr>
+                    <td class="ps-4">
+                        <span class="fw-semibold">Run #@run.Id[..Math.Min(8, run.Id.Length)]</span>
+                        <div class="small text-secondary">Schema migration review</div>
+                    </td>
+                    <td><span class="risk-tag risk-tag-@run.OverallLevel.ToString().ToLowerInvariant()">@run.OverallLevel</span></td>
+                    <td class="fw-semibold">@run.OverallScore <span class="text-secondary fw-normal">/ 100</span></td>
+                    <td class="text-secondary">@run.CreatedAt.ToLocalTime().ToString("MMM d, yyyy · HH:mm")</td>
+                    <td class="text-end pe-4">
+                        <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Details", "Dashboard", new { id = run.Id })">View report <span aria-hidden="true">→</span></a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}

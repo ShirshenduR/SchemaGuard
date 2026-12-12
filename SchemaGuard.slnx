@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SchemaGuard.Analysis/SchemaGuard.Analysis.csproj" />
+    <Project Path="src/SchemaGuard.Api/SchemaGuard.Api.csproj" />
+    <Project Path="src/SchemaGuard.Application/SchemaGuard.Application.csproj" />
+    <Project Path="src/SchemaGuard.Cli/SchemaGuard.Cli.csproj" />
+    <Project Path="src/SchemaGuard.Domain/SchemaGuard.Domain.csproj" />
+    <Project Path="src/SchemaGuard.Infrastructure/SchemaGuard.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/SampleStoreApi/SampleStoreApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SchemaGuard.IntegrationTests/SchemaGuard.IntegrationTests.csproj" />
+    <Project Path="tests/SchemaGuard.UnitTests/SchemaGuard.UnitTests.csproj" />
+  </Folder>
+</Solution>

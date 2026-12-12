@@ -1,0 +1,9 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Access denied";
+}
+<div class="container py-5 text-center">
+    <h1 class="h3">Access denied</h1>
+    <p class="text-secondary">Your role does not have permission to use this area.</p>
+    <a class="btn btn-primary" href="@Url.Action("Index", "Dashboard")">Return to dashboard</a>
+</div>

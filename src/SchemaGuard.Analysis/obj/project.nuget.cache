@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "3C2feYI8n/0=",
+  "success": true,
+  "projectFilePath": "/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Analysis/SchemaGuard.Analysis.csproj",
+  "expectedPackageFiles": [
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.codeanalysis.analyzers/5.9.0/microsoft.codeanalysis.analyzers.5.9.0.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.codeanalysis.common/5.12.0/microsoft.codeanalysis.common.5.12.0.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.codeanalysis.csharp/5.12.0/microsoft.codeanalysis.csharp.5.12.0.nupkg.sha512"
+  ],
+  "logs": []
+}

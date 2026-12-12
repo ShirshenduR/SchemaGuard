@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: schemaguard
+      POSTGRES_USER: ${SCHEMAGUARD_DB_ADMIN_USER:-schemaguard_admin}
+      POSTGRES_PASSWORD: ${SCHEMAGUARD_DB_ADMIN_PASSWORD:?Set SCHEMAGUARD_DB_ADMIN_PASSWORD before starting production services}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - schemaguard-postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SCHEMAGUARD_DB_ADMIN_USER:-schemaguard_admin} -d schemaguard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: src/SchemaGuard.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__SchemaGuard: ${SCHEMAGUARD_CONNECTION_STRING:?Set SCHEMAGUARD_CONNECTION_STRING}
+      Authentication__OpenIdConnect__Enabled: "true"
+      Authentication__OpenIdConnect__Authority: ${OIDC_AUTHORITY:?Set OIDC_AUTHORITY}
+      Authentication__OpenIdConnect__ClientId: ${OIDC_CLIENT_ID:?Set OIDC_CLIENT_ID}
+      Authentication__OpenIdConnect__ClientSecret: ${OIDC_CLIENT_SECRET:?Set OIDC_CLIENT_SECRET}
+      Authentication__OrganizationClaimType: ${OIDC_ORGANIZATION_CLAIM:-tid}
+      Authentication__RoleClaimType: ${OIDC_ROLE_CLAIM:-roles}
+      Analysis__AllowedRoot: /workspace
+      Analysis__Organizations__0__OrganizationId: ${SCHEMAGUARD_ORGANIZATION_ID:?Set SCHEMAGUARD_ORGANIZATION_ID to the configured identity organization claim}
+      Analysis__Organizations__0__Root: /workspace/${SCHEMAGUARD_ORGANIZATION_DIRECTORY:-org}
+      DataProtection__KeysPath: /var/lib/schemaguard/keys
+    ports:
+      - "8080:8080"
+    volumes:
+      - ${SCHEMAGUARD_WORKSPACE_PATH:?Set SCHEMAGUARD_WORKSPACE_PATH to the mounted repository workspace}:/workspace:ro
+      - schemaguard-keys:/var/lib/schemaguard/keys
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  schemaguard-postgres:
+  schemaguard-keys:

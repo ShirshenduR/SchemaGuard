@@ -1,0 +1,14 @@
+.git
+.github
+.playwright-mcp
+**/bin
+**/obj
+**/.vs
+**/.idea
+.env
+.env.*
+!.env.example
+**/appsettings.Production.json
+**/*.user
+**/*.suo
+README.md

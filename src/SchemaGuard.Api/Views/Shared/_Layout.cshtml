@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - SchemaGuard</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <header class="app-header">
+        <a class="brand-lockup" href="@Url.Action("Index", "Home")">
+            <span class="brand-mark">S</span>
+            <span>Schema<span class="brand-light">Guard</span><small>DATABASE CHANGE INTELLIGENCE</small></span>
+        </a>
+        <div class="header-right">
+            <span class="organization-label">@(User.FindFirst("organization")?.Value ?? "Organization")</span>
+            <span class="role-chip">@(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span>
+            @if (User.IsInRole("Admin"))
+            {
+                <a class="header-link" href="@Url.Action("Users", "Dashboard")">Team</a>
+            }
+            <div class="user-menu">
+                <span class="avatar" aria-hidden="true">@User.Identity?.Name?.FirstOrDefault()</span>
+                <span class="user-name">@User.Identity?.Name</span>
+                <form method="post" action="@Url.Action("Logout", "Auth")">
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-sm btn-outline-secondary" type="submit">Sign out</button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <main class="app-main">
+        <div class="container-fluid content-container">@RenderBody()</div>
+    </main>
+}
+else
+{
+    @RenderBody()
+}
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

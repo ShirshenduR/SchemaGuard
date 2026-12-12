@@ -1,0 +1,15 @@
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/bin/Debug/net11.0/SchemaGuard.Analysis.deps.json
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/bin/Debug/net11.0/SchemaGuard.Analysis.dll
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/bin/Debug/net11.0/SchemaGuard.Analysis.pdb
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/bin/Debug/net11.0/SchemaGuard.Domain.dll
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/bin/Debug/net11.0/SchemaGuard.Domain.pdb
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/SchemaGuard.Analysis.csproj.AssemblyReference.cache
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/SchemaGuard.Analysis.GeneratedMSBuildEditorConfig.editorconfig
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/SchemaGuard.Analysis.AssemblyInfoInputs.cache
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/SchemaGuard.Analysis.AssemblyInfo.cs
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/SchemaGuard.Analysis.csproj.CoreCompileInputs.cache
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/SchemaGu.65EE3BCC.Up2Date
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/SchemaGuard.Analysis.dll
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/refint/SchemaGuard.Analysis.dll
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/SchemaGuard.Analysis.pdb
+/Users/shirshendurtripathi/Downloads/SchemaGuard/src/SchemaGuard.Analysis/obj/Debug/net11.0/ref/SchemaGuard.Analysis.dll

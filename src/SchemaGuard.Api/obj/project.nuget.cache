@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "dgSpecHash": "kqMJCFzLqXY=",
+  "success": true,
+  "projectFilePath": "/Users/shirshendurtripathi/Downloads/SchemaGuard/SchemaGuard/src/SchemaGuard.Api/SchemaGuard.Api.csproj",
+  "expectedPackageFiles": [
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.aspnetcore.authentication.openidconnect/11.0.1/microsoft.aspnetcore.authentication.openidconnect.11.0.1.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.aspnetcore.openapi/11.0.1/microsoft.aspnetcore.openapi.11.0.1.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.bcl.cryptography/11.0.0-rc.3.26522.148/microsoft.bcl.cryptography.11.0.0-rc.3.26522.148.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.codeanalysis.analyzers/5.9.0/microsoft.codeanalysis.analyzers.5.9.0.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.codeanalysis.common/5.12.0/microsoft.codeanalysis.common.5.12.0.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.codeanalysis.csharp/5.12.0/microsoft.codeanalysis.csharp.5.12.0.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.identitymodel.abstractions/8.19.2/microsoft.identitymodel.abstractions.8.19.2.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.identitymodel.jsonwebtokens/8.19.2/microsoft.identitymodel.jsonwebtokens.8.19.2.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.identitymodel.logging/8.19.2/microsoft.identitymodel.logging.8.19.2.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.identitymodel.protocols/8.19.2/microsoft.identitymodel.protocols.8.19.2.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.identitymodel.protocols.openidconnect/8.19.2/microsoft.identitymodel.protocols.openidconnect.8.19.2.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.identitymodel.tokens/8.19.2/microsoft.identitymodel.tokens.8.19.2.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/microsoft.openapi/3.11.0/microsoft.openapi.3.11.0.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/npgsql/11.0.0/npgsql.11.0.0.nupkg.sha512",
+    "/Users/shirshendurtripathi/.nuget/packages/system.identitymodel.tokens.jwt/8.19.2/system.identitymodel.tokens.jwt.8.19.2.nupkg.sha512"
+  ],
+  "logs": []
+}

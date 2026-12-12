@@ -1,0 +1,70 @@
+@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in - SchemaGuard</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="app-header">
+    <a class="brand-lockup" href="@Url.Action("Login", "Auth")">
+        <span class="brand-mark">S</span>
+        <span>Schema<span class="brand-light">Guard</span><small>DATABASE CHANGE INTELLIGENCE</small></span>
+    </a>
+</header>
+<div class="container">
+    <div class="row min-vh-100 align-items-center justify-content-center">
+        <div class="col-12 col-md-7 col-lg-5">
+            <div class="card product-card border-0">
+                <div class="card-body p-4 p-md-5">
+                    <div class="eyebrow mb-2">YOUR DATABASE CHANGE WORKSPACE</div>
+                    <h1 class="h3 fw-semibold mb-2">Welcome back</h1>
+                    <p class="text-secondary mb-4">Sign in to review migrations, risk and application impact.</p>
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    }
+                    <form method="post" action="@Url.Action("Login", "Auth")">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+                        <div class="mb-3">
+                            <label class="form-label" for="username">Username</label>
+                            <input class="form-control" id="username" name="username" autocomplete="username" required />
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label" for="password">Password</label>
+                            <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required />
+                        </div>
+                        <button class="btn btn-primary w-100" type="submit">Sign in</button>
+                    </form>
+                    @if (ViewBag.IsDevelopment == true)
+                    {
+                        <hr />
+                        <details class="small text-secondary">
+                            <summary>Development demo accounts</summary>
+                            <div class="mt-2">
+                                @foreach (var user in (IReadOnlyList<DashboardUser>)ViewBag.DemoUsers)
+                                {
+                                    <div><code>@user.Username / @user.Password</code> — @user.Role</div>
+                                }
+                            </div>
+                        </details>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

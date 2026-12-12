@@ -1,0 +1,68 @@
+@model AnalysisDetailsViewModel
+@{
+    ViewData["Title"] = "Analysis details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <a class="text-decoration-none small" href="@Url.Action("Index", "Dashboard")"><i class="bi bi-arrow-left"></i> Back to overview</a>
+        <div class="eyebrow mt-3 mb-1">ANALYSIS REPORT</div>
+        <h1 class="h3 mt-2 mb-0">Run #@Model.Id[..Math.Min(8, Model.Id.Length)]</h1>
+    </div>
+    <span class="risk-tag risk-tag-@Model.Result.OverallLevel.ToString().ToLowerInvariant() fs-6">@Model.Result.OverallLevel · @Model.Result.OverallScore/100</span>
+</div>
+<div class="alert @(Model.Result.ThresholdExceeded ? "alert-danger" : "alert-success") border-0 shadow-sm">
+    @if (Model.Result.ThresholdExceeded)
+    {
+        <strong>Review threshold reached.</strong>
+        <span> Score @Model.Result.OverallScore meets or exceeds the configured gate of @Model.Result.RiskThreshold.</span>
+    }
+    else
+    {
+        <strong>Below the review threshold.</strong>
+        <span> Score @Model.Result.OverallScore is below the configured gate of @Model.Result.RiskThreshold.</span>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card product-card border-0">
+            <div class="card-header bg-white border-0 pt-4 px-4"><h2 class="h5 mb-0">What needs your attention</h2></div>
+            <div class="list-group list-group-flush">
+            @foreach (var finding in Model.Result.Findings)
+            {
+                <div class="list-group-item px-4 py-3">
+                    <span class="risk-tag risk-tag-@finding.Level.ToString().ToLowerInvariant()">@finding.Level</span>
+                    <div class="finding-rule mt-2">@finding.RuleId</div>
+                    <div class="fw-semibold">@finding.Title</div>
+                    <div class="text-secondary small">@finding.Message</div>
+                    <div class="small mt-2"><strong>Fix:</strong> @finding.Recommendation</div>
+                </div>
+            }
+            @if (Model.Result.Findings.Count == 0)
+            {
+                <div class="p-4 text-secondary">No migration risk findings detected.</div>
+            }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card product-card border-0">
+            <div class="card-header bg-white border-0 pt-4 px-4"><h2 class="h5 mb-0">Dependencies</h2></div>
+            <div class="list-group list-group-flush">
+            @foreach (var dependency in Model.Result.Dependencies)
+            {
+                <div class="list-group-item px-4 py-3">
+                    <div class="fw-semibold">@dependency.Symbol</div>
+                    <div class="small text-secondary">@dependency.Kind</div>
+                    <div class="small font-monospace text-secondary">@dependency.File:@dependency.Line:@dependency.Column</div>
+                </div>
+            }
+            @if (Model.Result.Dependencies.Count == 0)
+            {
+                <div class="p-4 text-secondary">No code dependencies found.</div>
+            }
+            </div>
+        </div>
+    </div>
+</div>

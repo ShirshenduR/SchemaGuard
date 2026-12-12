@@ -1,0 +1,19 @@
+@model string
+@{
+    ViewData["Title"] = "Organization users";
+}
+
+<div class="eyebrow mb-2">ACCESS & PERMISSIONS</div>
+<h1 class="h3 mb-2">Organization users</h1>
+<p class="text-secondary mb-4">Membership and role assignments for @Model are managed by your organization’s identity provider.</p>
+<div class="card product-card border-0">
+    <div class="card-body p-4">
+        <h2 class="h5">SchemaGuard access roles</h2>
+        <p class="text-secondary">Assign these role claims in your identity provider. Users must also receive the configured organization claim.</p>
+        <div class="row g-3">
+            <div class="col-md-4"><div class="metric-card h-100"><strong>Admin</strong><p class="small text-secondary mt-2 mb-0">Review results, run analyses, and view access guidance.</p></div></div>
+            <div class="col-md-4"><div class="metric-card h-100"><strong>Analyst</strong><p class="small text-secondary mt-2 mb-0">Review results and submit analyses.</p></div></div>
+            <div class="col-md-4"><div class="metric-card h-100"><strong>Viewer</strong><p class="small text-secondary mt-2 mb-0">View analysis history and reports.</p></div></div>
+        </div>
+    </div>
+</div>
